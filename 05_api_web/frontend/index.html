@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Learning - Frontend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #28a745;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #218838;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-primary {
+            background: #007bff;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .result h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .result pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .tarea-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tarea-info {
+            flex: 1;
+        }
+
+        .tarea-descripcion {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .tarea-details {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .tarea-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completada {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .priority-badge {
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .priority-baja { background: #d1ecf1; color: #0c5460; }
+        .priority-normal { background: #d4edda; color: #155724; }
+        .priority-alta { background: #f8d7da; color: #721c24; }
+        .priority-urgente { background: #f5c6cb; color: #721c24; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .tarea-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tarea-actions {
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐍 Python Learning</h1>
+            <p>Frontend para nuestros proyectos de Python</p>
+        </div>
+
+        <div class="nav">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('tareas')">📝 Tareas</button>
+                <button class="nav-btn" onclick="showSection('calculadora')">🧮 Calculadora</button>
+                <button class="nav-btn" onclick="showSection('passwords')">🔐 Contraseñas</button>
+                <button class="nav-btn" onclick="showSection('juego')">🎲 Juego</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- SECCIÓN DE TAREAS -->
+            <div id="tareas" class="section active">
+                <h2>📝 Lista de Tareas</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Nueva Tarea</h3>
+                        <form id="tareaForm">
+                            <div class="form-group">
+                                <label for="descripcion">Descripción:</label>
+                                <input type="text" id="descripcion" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prioridad">Prioridad:</label>
+                                <select id="prioridad">
+                                    <option value="Baja">Baja</option>
+                                    <option value="Normal" selected>Normal</option>
+                                    <option value="Alta">Alta</option>
+                                    <option value="Urgente">Urgente</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="categoria">Categoría:</label>
+                                <input type="text" id="categoria" value="General">
+                            </div>
+                            <div class="form-group">
+                                <label for="fecha_limite">Fecha límite (YYYY-MM-DD):</label>
+                                <input type="date" id="fecha_limite">
+                            </div>
+                            <div class="form-group">
+                                <label for="notas">Notas:</label>
+                                <textarea id="notas" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn">Crear Tarea</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Estadísticas</h3>
+                        <div id="estadisticas">
+                            <div class="loading">Cargando estadísticas...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Tareas</h3>
+                    <div id="listaTareas">
+                        <div class="loading">Cargando tareas...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE CALCULADORA -->
+            <div id="calculadora" class="section">
+                <h2>🧮 Calculadora</h2>
+                
+                <div class="card">
+                    <h3>Operaciones Matemáticas</h3>
+                    <form id="calculadoraForm">
+                        <div class="form-group">
+                            <label for="numero1">Primer número:</label>
+                            <input type="number" id="numero1" step="any" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="operacion">Operación:</label>
+                            <select id="operacion" required>
+                                <option value="suma">Suma (+)</option>
+                                <option value="resta">Resta (-)</option>
+                                <option value="multiplicacion">Multiplicación (×)</option>
+                                <option value="division">División (÷)</option>
+                                <option value="potencia">Potencia (^)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="numero2">Segundo número:</label>
+                            <input type="number" id="numero2" step="any" required>
+                        </div>
+                        <button type="submit" class="btn">Calcular</button>
+                    </form>
+                    
+                    <div id="resultadoCalculadora" class="result" style="display: none;">
+                        <h3>Resultado</h3>
+                        <div id="resultadoCalculadoraContent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE CONTRASEÑAS -->
+            <div id="passwords" class="section">
+                <h2>🔐 Generador de Contraseñas</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Generar Contraseña</h3>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label for="longitud">Longitud:</label>
+                                <input type="number" id="longitud" min="8" max="100" value="12">
+                            </div>
+                            <div class="form-group">
+                                <label for="tipo">Tipo:</label>
+                                <select id="tipo">
+                                    <option value="segura">Segura</option>
+                                    <option value="simple">Simple</option>
+                                    <option value="memorable">Memorable</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="incluir_minusculas" checked> Minúsculas
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="incluir_mayusculas" checked> Mayúsculas
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="incluir_numeros" checked> Números
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="incluir_simbolos" checked> Símbolos
+                                </label>
+                            </div>
+                            <button type="submit" class="btn">Generar Contraseña</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Verificar Contraseña</h3>
+                        <form id="verificarForm">
+                            <div class="form-group">
+                                <label for="password_verificar">Contraseña a verificar:</label>
+                                <input type="text" id="password_verificar" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Verificar</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="resultadoPassword" class="result" style="display: none;">
+                    <h3>Resultado</h3>
+                    <div id="resultadoPasswordContent"></div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DEL JUEGO -->
+            <div id="juego" class="section">
+                <h2>🎲 Juego de Adivinar Números</h2>
+                
+                <div class="card">
+                    <h3>Nuevo Juego</h3>
+                    <button id="nuevoJuego" class="btn">Iniciar Nuevo Juego</button>
+                    
+                    <div id="juegoInfo" style="display: none;">
+                        <div class="form-group">
+                            <label for="numeroAdivinar">Tu número (1-100):</label>
+                            <input type="number" id="numeroAdivinar" min="1" max="100" required>
+                        </div>
+                        <button id="adivinarBtn" class="btn">Adivinar</button>
+                    </div>
+                    
+                    <div id="resultadoJuego" class="result" style="display: none;">
+                        <h3>Resultado</h3>
+                        <div id="resultadoJuegoContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        let juegoActual = null;
+
+        // Función para mostrar secciones
+        function showSection(sectionName) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remover clase active de todos los botones
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Activar el botón correspondiente
+            event.target.classList.add('active');
+            
+            // Cargar datos específicos de la sección
+            if (sectionName === 'tareas') {
+                cargarTareas();
+                cargarEstadisticas();
+            }
+        }
+
+        // ========================================
+        // FUNCIONES DE TAREAS
+        // ========================================
+
+        async function cargarTareas() {
+            try {
+                const response = await fetch(`${API_BASE}/tareas`);
+                const data = await response.json();
+                mostrarTareas(data.tareas);
+            } catch (error) {
+                document.getElementById('listaTareas').innerHTML = 
+                    `<div class="error">Error al cargar tareas: ${error.message}</div>`;
+            }
+        }
+
+        function mostrarTareas(tareas) {
+            const container = document.getElementById('listaTareas');
+            
+            if (tareas.length === 0) {
+                container.innerHTML = '<div class="loading">No hay tareas</div>';
+                return;
+            }
+
+            container.innerHTML = tareas.map(tarea => `
+                <div class="tarea-item">
+                    <div class="tarea-info">
+                        <div class="tarea-descripcion">${tarea.descripcion}</div>
+                        <div class="tarea-details">
+                            <span class="status-badge ${tarea.completada ? 'status-completada' : 'status-pendiente'}">
+                                ${tarea.completada ? '✅ Completada' : '⏳ Pendiente'}
+                            </span>
+                            <span class="priority-badge priority-${tarea.prioridad.toLowerCase()}">
+                                ${tarea.prioridad}
+                            </span>
+                            <span>📂 ${tarea.categoria}</span>
+                            ${tarea.fecha_limite ? `<span>📅 ${tarea.fecha_limite}</span>` : ''}
+                        </div>
+                        ${tarea.notas ? `<div style="margin-top: 5px; font-size: 14px; color: #666;">${tarea.notas}</div>` : ''}
+                    </div>
+                    <div class="tarea-actions">
+                        ${!tarea.completada ? 
+                            `<button class="btn" onclick="completarTarea(${tarea.id})">Completar</button>` : 
+                            ''
+                        }
+                        <button class="btn btn-danger" onclick="eliminarTarea(${tarea.id})">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function cargarEstadisticas() {
+            try {
+                const response = await fetch(`${API_BASE}/tareas/estadisticas`);
+                const data = await response.json();
+                mostrarEstadisticas(data);
+            } catch (error) {
+                document.getElementById('estadisticas').innerHTML = 
+                    `<div class="error">Error al cargar estadísticas: ${error.message}</div>`;
+            }
+        }
+
+        function mostrarEstadisticas(stats) {
+            document.getElementById('estadisticas').innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px;">
+                    <div style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <div style="font-size: 24px; font-weight: bold; color: #007bff;">${stats.total}</div>
+                        <div style="font-size: 14px; color: #666;">Total</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #d4edda; border-radius: 8px;">
+                        <div style="font-size: 24px; font-weight: bold; color: #155724;">${stats.completadas}</div>
+                        <div style="font-size: 14px; color: #666;">Completadas</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #fff3cd; border-radius: 8px;">
+                        <div style="font-size: 24px; font-weight: bold; color: #856404;">${stats.pendientes}</div>
+                        <div style="font-size: 14px; color: #666;">Pendientes</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #d1ecf1; border-radius: 8px;">
+                        <div style="font-size: 24px; font-weight: bold; color: #0c5460;">${stats.porcentaje_completadas.toFixed(1)}%</div>
+                        <div style="font-size: 14px; color: #666;">Progreso</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event listeners para tareas
+        document.getElementById('tareaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const tareaData = {
+                descripcion: document.getElementById('descripcion').value,
+                prioridad: document.getElementById('prioridad').value,
+                categoria: document.getElementById('categoria').value,
+                fecha_limite: document.getElementById('fecha_limite').value || null,
+                notas: document.getElementById('notas').value,
+                etiquetas: []
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/tareas`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(tareaData)
+                });
+
+                if (response.ok) {
+                    document.getElementById('tareaForm').reset();
+                    cargarTareas();
+                    cargarEstadisticas();
+                    mostrarMensaje('Tarea creada exitosamente', 'success');
+                } else {
+                    throw new Error('Error al crear tarea');
+                }
+            } catch (error) {
+                mostrarMensaje('Error al crear tarea: ' + error.message, 'error');
+            }
+        });
+
+        async function completarTarea(id) {
+            try {
+                const response = await fetch(`${API_BASE}/tareas/${id}/completar`, {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    cargarTareas();
+                    cargarEstadisticas();
+                    mostrarMensaje('Tarea completada', 'success');
+                } else {
+                    throw new Error('Error al completar tarea');
+                }
+            } catch (error) {
+                mostrarMensaje('Error al completar tarea: ' + error.message, 'error');
+            }
+        }
+
+        async function eliminarTarea(id) {
+            if (!confirm('¿Estás seguro de que quieres eliminar esta tarea?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/tareas/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    cargarTareas();
+                    cargarEstadisticas();
+                    mostrarMensaje('Tarea eliminada', 'success');
+                } else {
+                    throw new Error('Error al eliminar tarea');
+                }
+            } catch (error) {
+                mostrarMensaje('Error al eliminar tarea: ' + error.message, 'error');
+            }
+        }
+
+        // ========================================
+        // FUNCIONES DE CALCULADORA
+        // ========================================
+
+        document.getElementById('calculadoraForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const operacionData = {
+                numero1: parseFloat(document.getElementById('numero1').value),
+                numero2: parseFloat(document.getElementById('numero2').value),
+                operacion: document.getElementById('operacion').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/calculadora`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(operacionData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('resultadoCalculadoraContent').innerHTML = `
+                        <div style="font-size: 18px;">
+                            <strong>${operacionData.numero1} ${getOperadorSimbolo(operacionData.operacion)} ${operacionData.numero2} = ${data.resultado}</strong>
+                        </div>
+                    `;
+                    document.getElementById('resultadoCalculadora').style.display = 'block';
+                } else {
+                    throw new Error(data.detail || 'Error en la operación');
+                }
+            } catch (error) {
+                document.getElementById('resultadoCalculadoraContent').innerHTML = 
+                    `<div class="error">Error: ${error.message}</div>`;
+                document.getElementById('resultadoCalculadora').style.display = 'block';
+            }
+        });
+
+        function getOperadorSimbolo(operacion) {
+            const simbolos = {
+                'suma': '+',
+                'resta': '-',
+                'multiplicacion': '×',
+                'division': '÷',
+                'potencia': '^'
+            };
+            return simbolos[operacion] || operacion;
+        }
+
+        // ========================================
+        // FUNCIONES DE CONTRASEÑAS
+        // ========================================
+
+        document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const passwordData = {
+                longitud: parseInt(document.getElementById('longitud').value),
+                incluir_minusculas: document.getElementById('incluir_minusculas').checked,
+                incluir_mayusculas: document.getElementById('incluir_mayusculas').checked,
+                incluir_numeros: document.getElementById('incluir_numeros').checked,
+                incluir_simbolos: document.getElementById('incluir_simbolos').checked,
+                tipo: document.getElementById('tipo').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/passwords`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(passwordData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('resultadoPasswordContent').innerHTML = `
+                        <div style="margin-bottom: 15px;">
+                            <strong>Contraseña generada:</strong>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 18px; margin-top: 5px;">
+                                ${data.password}
+                            </div>
+                        </div>
+                        <div>
+                            <strong>Análisis de seguridad:</strong>
+                            <div style="margin-top: 10px;">
+                                <div>Nivel: ${data.analisis.nivel}</div>
+                                <div>Entropía: ${data.analisis.entropia.toFixed(2)} bits</div>
+                                <div>Tiempo estimado para crackear: ${data.analisis.tiempo_crack}</div>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('resultadoPassword').style.display = 'block';
+                } else {
+                    throw new Error(data.detail || 'Error al generar contraseña');
+                }
+            } catch (error) {
+                document.getElementById('resultadoPasswordContent').innerHTML = 
+                    `<div class="error">Error: ${error.message}</div>`;
+                document.getElementById('resultadoPassword').style.display = 'block';
+            }
+        });
+
+        document.getElementById('verificarForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const password = document.getElementById('password_verificar').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/passwords/verificar`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(password)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('resultadoPasswordContent').innerHTML = `
+                        <div style="margin-bottom: 15px;">
+                            <strong>Contraseña analizada:</strong>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 18px; margin-top: 5px;">
+                                ${data.password}
+                            </div>
+                        </div>
+                        <div>
+                            <strong>Análisis de seguridad:</strong>
+                            <div style="margin-top: 10px;">
+                                <div>Nivel: ${data.analisis.nivel}</div>
+                                <div>Entropía: ${data.analisis.entropia.toFixed(2)} bits</div>
+                                <div>Tiempo estimado para crackear: ${data.analisis.tiempo_crack}</div>
+                                ${data.analisis.patrones.length > 0 ? 
+                                    `<div style="color: #dc3545;">⚠️ Patrones detectados: ${data.analisis.patrones.join(', ')}</div>` : 
+                                    '<div style="color: #28a745;">✅ No se detectaron patrones comunes</div>'
+                                }
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('resultadoPassword').style.display = 'block';
+                } else {
+                    throw new Error(data.detail || 'Error al verificar contraseña');
+                }
+            } catch (error) {
+                document.getElementById('resultadoPasswordContent').innerHTML = 
+                    `<div class="error">Error: ${error.message}</div>`;
+                document.getElementById('resultadoPassword').style.display = 'block';
+            }
+        });
+
+        // ========================================
+        // FUNCIONES DEL JUEGO
+        // ========================================
+
+        document.getElementById('nuevoJuego').addEventListener('click', async () => {
+            try {
+                const response = await fetch(`${API_BASE}/juego/nuevo`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    juegoActual = data.juego_id;
+                    document.getElementById('juegoInfo').style.display = 'block';
+                    document.getElementById('resultadoJuego').style.display = 'none';
+                    document.getElementById('nuevoJuego').textContent = 'Reiniciar Juego';
+                    mostrarMensaje('Nuevo juego iniciado. Adivina un número entre 1 y 100', 'success');
+                } else {
+                    throw new Error(data.detail || 'Error al iniciar juego');
+                }
+            } catch (error) {
+                mostrarMensaje('Error al iniciar juego: ' + error.message, 'error');
+            }
+        });
+
+        document.getElementById('adivinarBtn').addEventListener('click', async () => {
+            if (!juegoActual) {
+                mostrarMensaje('Primero inicia un nuevo juego', 'error');
+                return;
+            }
+
+            const numero = parseInt(document.getElementById('numeroAdivinar').value);
+            
+            if (isNaN(numero) || numero < 1 || numero > 100) {
+                mostrarMensaje('Ingresa un número válido entre 1 y 100', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/juego/adivinar`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        juego_id: juegoActual,
+                        numero: numero
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    let mensaje = data.mensaje;
+                    let clase = data.completado ? 'success' : 'error';
+                    
+                    if (data.completado) {
+                        document.getElementById('juegoInfo').style.display = 'none';
+                        document.getElementById('nuevoJuego').textContent = 'Nuevo Juego';
+                        juegoActual = null;
+                    }
+                    
+                    document.getElementById('resultadoJuegoContent').innerHTML = `
+                        <div class="${clase}">
+                            <strong>${mensaje}</strong>
+                            ${!data.completado ? `<div>Intentos: ${data.intentos}/${data.intentos_restantes + data.intentos}</div>` : ''}
+                        </div>
+                    `;
+                    document.getElementById('resultadoJuego').style.display = 'block';
+                    document.getElementById('numeroAdivinar').value = '';
+                } else {
+                    throw new Error(data.detail || 'Error en el juego');
+                }
+            } catch (error) {
+                document.getElementById('resultadoJuegoContent').innerHTML = 
+                    `<div class="error">Error: ${error.message}</div>`;
+                document.getElementById('resultadoJuego').style.display = 'block';
+            }
+        });
+
+        // ========================================
+        // FUNCIONES AUXILIARES
+        // ========================================
+
+        function mostrarMensaje(mensaje, tipo) {
+            const div = document.createElement('div');
+            div.className = tipo;
+            div.textContent = mensaje;
+            div.style.position = 'fixed';
+            div.style.top = '20px';
+            div.style.right = '20px';
+            div.style.zIndex = '1000';
+            div.style.maxWidth = '300px';
+            
+            document.body.appendChild(div);
+            
+            setTimeout(() => {
+                div.remove();
+            }, 3000);
+        }
+
+        // Cargar datos iniciales
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarTareas();
+            cargarEstadisticas();
+        });
+    </script>
+</body>
+</html>
