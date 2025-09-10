@@ -1,0 +1,23 @@
+{
+  "tareas": [
+    {
+      "id": 1,
+      "descripcion": "Curso de NearX",
+      "prioridad": "Urgente",
+      "categoria": "Trabajo",
+      "completada": false,
+      "fecha_creacion": "2025-09-10 07:01:41",
+      "fecha_limite": "2025-09-14",
+      "fecha_completada": null,
+      "notas": "HackathonMeridian",
+      "etiquetas": []
+    }
+  ],
+  "categorias": [
+    "General",
+    "Trabajo",
+    "Personal",
+    "Estudio"
+  ],
+  "etiquetas": []
+}
